@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GateCraft • Logic workbench</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+</head>
+<body>
+<header>
+  <h1><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M1 10h7M1 22h7M24 16h7M8 5h6a11 11 0 0 1 0 22H8Z"/></svg>GateCraft</h1>
+  <span id="saved"></span>
+  <button id="open">Import</button><input type="file" accept=".json,application/json" hidden id="file">
+  <button id="save">Export JSON</button>
+  <button id="theme" aria-label="Switch theme">☼</button>
+</header>
+<main>
+  <aside>
+    <h2>Components</h2>
+    <div id="parts"></div>
+    <h2>Presets</h2>
+    <div class="examples"><button id="adder">Half adder</button><button id="latch">SR latch</button><button id="blank">Clear board</button></div>
+  </aside>
+  <section aria-label="Logic workbench">
+    <div class="toolbar">
+      <button id="play"></button><button id="step">▷│ Step</button>
+      <select id="speed" aria-label="Tick speed"><option>1 Hz</option><option selected>2 Hz</option><option>5 Hz</option><option>10 Hz</option><option>20 Hz</option></select>
+      <output id="tick"></output>
+      <button id="undo" aria-label="Undo" title="Undo (Ctrl+Z)">↶</button><button id="redo" aria-label="Redo" title="Redo (Ctrl+Y)">↷</button><button id="remove">Delete</button>
+    </div>
+    <div class="viewport">
+      <div id="board"><svg id="wires" width="1200" height="720" aria-label="Connections"></svg><div id="nodes"></div></div>
+    </div>
+    <footer><output id="hint">Click an input switch to toggle it. Connect an output pin to an input.</output><span><b>●</b> High　● Low</span></footer>
+    <div class="scope"><h2>Timing diagram <small>Last 32 ticks</small></h2><div id="waves"></div></div>
+  </section>
+</main>
+</body>
+</html>

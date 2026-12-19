@@ -1,0 +1,15 @@
+PASS half adder
+PASS scope visible
+PASS pointer drag snaps
+PASS set and hold
+PASS reset and hold 500 ticks
+PASS remove NOR and its four wires
+PASS undo redo
+PASS JSON download
+PASS import
+PASS invalid import preserved graph
+PASS new ID and clock wiring
+PASS individual wire deletion
+PASS local restore
+PASS mobile contained
+PASS zero Chrome console errors or warnings
